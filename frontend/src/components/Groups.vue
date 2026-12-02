@@ -59,7 +59,7 @@ let search = ref('');
 const router = useRouter(); 
 let local_groups: Array<GroupItem> = reactive([]);
 
-  onMounted(() => {
+onMounted(() => {
   for (var i=0,len=globalGroupNames.value.length; i<len; i++) {
     local_groups[i] = {name: globalGroupNames.value[i]}
   }

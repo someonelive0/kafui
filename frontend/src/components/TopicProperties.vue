@@ -85,7 +85,6 @@ import { backend } from "../wailsjs/go/models";
 const { name } = defineProps(['name']) // 可以简写 解构
 let number = ref(0);
 let partitions = ref<backend.Partition[]>([]);
-let loading = true;
 let dialog = ref(false);
 let snackbar = ref(false);
 let snacktext = '';
@@ -96,6 +95,9 @@ onMounted(() => {
 });
 
 const refresh = () => {
+  let loading = new backend.Partition('{"leader": {"host": "loading...", "port": 0}, "replicas": []}');
+  partitions.value = [loading];
+
   GetTopicPartition(name).then((items: Array<backend.Partition>) => {
     // console.log('Kafkatool.GetTopicPartition ', items);
     partitions.value = items;
@@ -107,8 +109,10 @@ const refresh = () => {
     number.value = total;
   }).catch((err: string) => {
     showSnackBar('GetTopicPartition failed: ' + err, false);
+    loading.leader.host = err;
+    partitions.value = [loading];
+    number.value = 0;
   });
-  loading = false;
 };
 
 const printReplicas = (replicas: Array<backend.Broker>): string => {

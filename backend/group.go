@@ -41,6 +41,7 @@ func (p *KafkaTool) ListGroups() ([]string, error) {
 // ####################################################################################
 // From kafka.OffsetFetchPartition
 type GroupOffset struct {
+	Group           string `json:"group"`
 	Topic           string `json:"topic"`
 	Partition       int    `json:"partition"`
 	FirstOffset     int64  `json:"first_offset"`
@@ -125,6 +126,7 @@ func (p *KafkaTool) GetGroupOffset(group string) ([]GroupOffset, error) {
 	for topic, offsets := range resp.Topics {
 		for i := range offsets {
 			group_offset := GroupOffset{
+				Group:           group,
 				Topic:           topic,
 				Partition:       offsets[i].Partition,
 				CommittedOffset: offsets[i].CommittedOffset,

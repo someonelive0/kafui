@@ -12,7 +12,7 @@
         KAFUI
       </template>
       <template v-slot:subtitle>
-        Version: 0.0.10 &nbsp; 2026-12-01
+        Version: 0.0.10 &nbsp; 2026-12-02
       </template>
 
       <v-card-text>

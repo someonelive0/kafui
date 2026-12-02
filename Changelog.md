@@ -2,9 +2,9 @@
 
 
 
-## Version 0.0.10    2026-12-01
+## Version 0.0.10    2026-12-02
 
-topics can filter. upgrade kafka-go to 0.4.51
+add page of topic consumer. upgrade kafka-go to 0.4.51
 
 ## Version 0.0.9    2026-03-06
 

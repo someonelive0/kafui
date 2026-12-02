@@ -22,6 +22,7 @@
         <v-tab value="Properties">Properties</v-tab>
         <v-tab value="Data">Data</v-tab>
         <v-tab value="Config">Config</v-tab>
+        <v-tab value="Consumer">Consumer</v-tab>
       </v-tabs>
       
       <v-window v-model="selectedTab">
@@ -43,6 +44,12 @@
           </v-container>
         </v-window-item>
 
+        <v-window-item key="Consumer" value="Consumer">
+          <v-container fluid>
+            <TopicConsumer :name="topic" />
+          </v-container>
+        </v-window-item>
+
       </v-window>
     </v-card>
 
@@ -54,6 +61,7 @@
 import { ref } from 'vue';
 import { useRoute } from 'vue-router';
 import Config from './Config.vue';
+import TopicConsumer from './TopicConsumer.vue';
 import TopicData from './TopicData.vue';
 import TopicProperties from './TopicProperties.vue';
 
