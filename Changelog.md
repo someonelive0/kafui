@@ -2,6 +2,10 @@
 
 
 
+## Version 0.0.10    2026-12-01
+
+topics can filter. upgrade kafka-go to 0.4.51
+
 ## Version 0.0.9    2026-03-06
 
 kafka sasl_mechanism support PLAIN, SCRAM-SHA-256, SCRAM-SHA-512

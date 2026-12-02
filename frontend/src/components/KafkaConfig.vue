@@ -70,7 +70,8 @@
             <v-btn color="secondary" text="Test Connction" variant="tonal" 
               prepend-icon="mdi-connection" @click="test"></v-btn>
             <v-spacer></v-spacer>
-            <v-btn text="Cancel" variant="plain" @click="cancel"></v-btn>
+            <v-btn text="Close" variant="plain" @click="close"></v-btn>
+            <v-btn color="red" text="Reset" variant="plain" @click="reset"></v-btn>
             <v-btn color="primary" text="Save" variant="tonal" 
               prepend-icon="mdi-check-circle" @click="save"></v-btn>
         </v-card-actions>
@@ -93,8 +94,18 @@ import { backend } from "../wailsjs/go/models";
 
 
 // 属性绑定，参考 <KafkaConfig :kafka-name="kafkaName" />
-const { kafkaName } = defineProps(['kafkaName']); // 可以简写 解构
-// console.log('KafkaConfig kafka-name', kafkaName);
+// const { kafkaName } = defineProps(['kafkaName']); // 可以简写 解构
+const props = defineProps({
+  kafkaName: {
+    type: String,
+    required: true
+  },
+  handleClick: {
+    type: Function,
+    required: true
+  }
+});
+// console.log('KafkaConfig kafka-name', props.kafkaName);
 
 const showpwd = ref(false);
 let snackbar = ref(false);
@@ -110,7 +121,7 @@ const stringRules = [
 
 onMounted(() => {
     // console.log("Kafkaconfig init connName: " + connName);
-    GetKafkaConfig(kafkaName).then((kafkaconfig : backend.KafkaConfig) => {
+    GetKafkaConfig(props.kafkaName).then((kafkaconfig : backend.KafkaConfig) => {
         oldKafkaConfig = JSON.parse(JSON.stringify(kafkaconfig)); // deep copy old conn config
         newKafkaConfig.value = kafkaconfig;
     }).catch((err: string) => {
@@ -118,10 +129,15 @@ onMounted(() => {
     });
 });
 
-const cancel = () => {
+const reset = () => {
     let tmpKafkaConfig = {} as backend.KafkaConfig;
     tmpKafkaConfig = JSON.parse(JSON.stringify(oldKafkaConfig)); // deep copy old conn config to a tmp object
     newKafkaConfig.value = tmpKafkaConfig;
+}
+
+const close = () => {
+    // callback parent function
+    props.handleClick(true);
 }
 
 const valid = () => {

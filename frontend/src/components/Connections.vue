@@ -112,7 +112,7 @@
   </v-container>
 
   <v-dialog v-model="configDialog" width="600">
-    <KafkaConfig :kafka-name="selectedKafkaName" />
+    <KafkaConfig :kafka-name="selectedKafkaName" :handleClick="configDialogCloseClick" />
   </v-dialog>
 
 </template>
@@ -150,6 +150,10 @@ let newKafkaName = ref('');
 let dupName = ref('empty config'); // when add conn config, as config template
 let tplNames = ref(['empty config']); // when add conn config, as config template list
 
+
+const configDialogCloseClick = (value: boolean) => {
+  configDialog.value = false;
+}
 
 const addClick = () => {
   tplNames.value = globalKafkaConfigs.value.map((item: backend.KafkaConfig) => item.name);

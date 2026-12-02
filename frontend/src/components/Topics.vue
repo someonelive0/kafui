@@ -3,7 +3,7 @@
     <v-card flat>
       <v-card-title class="d-flex align-center pe-2">
         <v-icon icon="mdi-list-box-outline"></v-icon> &nbsp;
-        Topics {{ globalTopicNames.length }}
+        Topics {{ local_topics.length }}
         <v-spacer></v-spacer>
         <v-text-field
           v-model="search"
@@ -26,7 +26,7 @@
 
       <v-data-table density="compact"
         :headers="headers"
-        :items="globalTopicNames"
+        :items="local_topics"
         :search="search"
         :items-per-page="-1"
         hover
@@ -34,7 +34,7 @@
         <template v-slot:item="{ item }">
           <tr 
             @click="rowClicked(item)">
-            <td>{{ item }}</td>
+            <td>{{ item.name }}</td>
           </tr>
         </template>
         <template #bottom>
@@ -91,11 +91,15 @@
 
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { onMounted, reactive, ref } from "vue";
 import { useRouter } from 'vue-router';
 import { globalTopicNames } from "../datas/kafka";
 import { CreateTopic, ListTopics } from "../wailsjs/go/backend/KafkaTool";
 
+
+interface TopicItem {
+  name: string;
+}
 
 const headers: Array<object> = [
   { title: 'Topic Name', align: 'start', sortable: true, key: 'name' },
@@ -109,19 +113,30 @@ let replicas = ref('1');
 let snackbar = ref(false);
 let snacktext = '';
 let snackcolor = 'deep-purple-darken-4';
+let local_topics: Array<TopicItem> = reactive([]);
+
+onMounted(() => {
+  for (var i=0,len=globalTopicNames.value.length; i<len; i++) {
+    local_topics[i] = {name: globalTopicNames.value[i]}
+  }
+});
 
 const refresh = () => {
   ListTopics().then((items: Array<string>) => {
     globalTopicNames.value = items;
+    local_topics = [];
+    for (var i=0,len=globalTopicNames.value.length; i<len; i++) {
+      local_topics[i] = {name: globalTopicNames.value[i]}
+    }
   }).catch((err: string) => {
     showSnackBar('KafkaTool.ListTopics failed: '+err, false);
   });
 }
 
-const rowClicked = (row: string) => {
+const rowClicked = (row: TopicItem) => {
   router.push({
     name: 'Topic',
-    query: { topic: row }
+    query: { topic: row.name }
   });
 }
 
