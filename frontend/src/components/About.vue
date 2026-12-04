@@ -14,6 +14,11 @@
       <template v-slot:subtitle>
         Version: 0.0.10 &nbsp; 2026-12-02
       </template>
+      <template v-slot:append>
+        <v-btn density="compact" color="blue-darken-3"
+          icon="mdi-close"  @click="close"
+        ></v-btn>
+      </template>
 
       <v-card-text>
         Kafui is a Kafka GUI client.<br/>
@@ -40,12 +45,24 @@ import myLogo from "../assets/images/appicon.png";
 import { Goto } from "../wailsjs/go/main/App";
 
 
+const props = defineProps({
+  handleClick: {
+    type: Function,
+    required: true
+  }
+});
+
 const openBrower = (url: string) => {
   Goto(url).then(() => { // window.go.main.App.Goto
   })
   .catch((err: string) => {
     console.error('visitPage', err);
   });
+}
+
+const close = () => {
+    // callback parent function
+    props.handleClick(true);
 }
 
 </script>

@@ -150,7 +150,7 @@
   </v-layout>
 
   <v-dialog v-model="about_dialog" width="auto">
-    <About />
+    <About :handleClick="aboutDialogCloseClick" />
   </v-dialog>
 
   <v-snackbar v-model="snackbar" timeout=4000 :color="snackcolor" elevation="24">
@@ -307,6 +307,11 @@ const gotoGroup = (group: string, i: number) => {
 const about = () => {
   about_dialog.value = true;
 }
+
+const aboutDialogCloseClick = (value: boolean) => {
+  about_dialog.value = false;
+}
+
 
 const showSnackBar = (text: string, success: boolean) => {
     snackbar.value = false;
