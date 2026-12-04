@@ -81,8 +81,11 @@ const refresh = () => {
   // console.log('refresh: ' + globalGroupNames.value.length + ', ' + globalGroupNames.value);
   GetTopicGroups(name, globalGroupNames.value).then((items: Array<backend.GroupOffset>) => {
     // console.log('Kafkatool.GetTopicGroups ', items);
+    number.value = items.length;  // group_offsets.value.length;
     group_offsets.value = items;
-    number.value = group_offsets.value.length;
+    if (group_offsets.value.length == 0) {
+      group_offsets.value = [new backend.GroupOffset('{"group": "No consumer group found"}')];
+    }
   }).catch((err: string) => {
     showSnackBar('GetTopicGroups failed: ' + err, false);
     loading.group = err;
