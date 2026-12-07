@@ -168,10 +168,10 @@ import { onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import About from './components/About.vue';
 import { globalKafkaConfigNames, globalSetKafkaConfigs } from "./datas/global";
-import { globalBrokers, globalGroupNames, globalResetKafkaDatas, globalSetBrokers, globalTopicNames } from "./datas/kafka";
+import { globalBrokers, globalGroupNames, globalMetadata, globalResetKafkaDatas, globalSetBrokers, globalTopicNames } from "./datas/kafka";
 import { GetKafkaConfig, GetKafkaConfigs } from "./wailsjs/go/backend/ConfigService";
-import { Init, ListBrokers, ListGroups, ListTopics } from "./wailsjs/go/backend/KafkaTool";
-import { backend } from "./wailsjs/go/models";
+import { GetMetadata, Init, ListBrokers, ListGroups, ListTopics } from "./wailsjs/go/backend/KafkaTool";
+import { backend, kafka } from "./wailsjs/go/models";
 
 
 let currentKafkaName = ref('');
@@ -219,6 +219,7 @@ const connect = () => {
       getBrokers();
       getTopics();
       getGroups();
+      getMetadata();
       gotoRoute('Dashboard');
     }).catch((err: string) => {
       showSnackBar('Kafkatool.Init failed: '+ err, false);
@@ -267,6 +268,25 @@ const getTopics = () => {
 }
 
 const getGroups = () => {
+  ListGroups().then((items: Array<string>) => {
+    // console.log('KafkaTool.ListGroups ', items);
+    globalGroupNames.value = items;
+  }).catch((err: string) => {
+    // console.error('KafkaTool.ListGroups', err);
+    showSnackBar('get groups failed: ' + err, false);
+  });
+}
+
+// Kafka MetadataResponse 已经含有broker数组和Topic数组，其实可以不用再调用ListBrokers和ListTopics了
+// 但是为了和之前的代码保持一致，这里还是调用一下
+const getMetadata = () => {
+  GetMetadata().then((metadata: kafka.MetadataResponse) => {
+    // console.log('GetMetadata ', metadata);
+    globalMetadata.value = metadata;
+  }).catch((err: string) => {
+    showSnackBar('get metadata failed: ' + err, false);
+  });
+
   ListGroups().then((items: Array<string>) => {
     // console.log('KafkaTool.ListGroups ', items);
     globalGroupNames.value = items;

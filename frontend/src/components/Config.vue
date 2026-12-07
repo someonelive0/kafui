@@ -138,7 +138,7 @@ const isEditing = toRef(() => !!formModel.value.topic)
 
 onMounted(() => {
   refresh();
-})
+});
 
 const refresh = () => {
   loading.value = true;

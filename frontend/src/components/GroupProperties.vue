@@ -56,7 +56,7 @@
 
 <script setup lang="ts">
 import { defineProps, onMounted, ref } from "vue";
-import { GetGroupDesc, DeleteGroup } from "../wailsjs/go/backend/KafkaTool";
+import { DeleteGroup, GetGroupDesc } from "../wailsjs/go/backend/KafkaTool";
 
 
 const { name } = defineProps(['name']) // 可以简写 解构
@@ -75,7 +75,7 @@ let groupdesc = ref({
 
 onMounted(() => {
   refresh();
-})
+});
 
 const refresh = () => {
 

@@ -3,7 +3,7 @@
  * 直接用 ref/reactive 在模块作用域创建全局响应式数据，然后导出即可
  */
 import { ref } from 'vue';
-import { backend } from "../wailsjs/go/models";
+import { backend, kafka } from "../wailsjs/go/models";
 
 
 // 全局响应式变量
@@ -14,12 +14,15 @@ export const globalBrokers = ref<backend.Broker[]>([]);
 export const globalTopicNames = ref<string[]>([]);
 export const globalGroupNames = ref<string[]>([]);
 
+export const globalMetadata = ref<kafka.MetadataResponse>(Object.create(null) as kafka.MetadataResponse);
+
 
 export function globalResetKafkaDatas() {
   globalBrokerNames.value = [];
   globalBrokers.value = [];
   globalTopicNames.value = [];
-  globalGroupNames.value = []
+  globalGroupNames.value = [];
+  globalMetadata.value = Object.create(null) as kafka.MetadataResponse;
 }
 
 export function globalSetBrokers(brokers: backend.Broker[]) {

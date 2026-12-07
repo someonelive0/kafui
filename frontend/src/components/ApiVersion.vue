@@ -86,7 +86,7 @@ onMounted(() => {
   const tmp = globalGetBroker(broker_id);
   if (tmp != null) broker = tmp;
   refresh();
-})
+});
 
 const refresh = () => {
   loading.value = true;

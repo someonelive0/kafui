@@ -208,7 +208,7 @@ const headers: Array<object> = [
 
 onMounted(() => {
   refresh();
-})
+});
 
 const refresh = () => {
   // if (msgs) {
