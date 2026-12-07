@@ -62,6 +62,10 @@
         </v-row>
 
         <small class="text-caption text-medium-emphasis">*indicates required field</small>
+        &nbsp;
+        <small class="text-caption">
+            {{info}}
+        </small>
       </v-card-text>
 
         <v-divider></v-divider>
@@ -89,7 +93,7 @@
 <script setup lang="ts">
 import { defineProps, onMounted, ref } from "vue";
 import { globalUpdateKafkaConfig } from "../datas/global";
-import { GetKafkaConfig, TestKafkaConfig, UpdateKafkaConfig } from "../wailsjs/go/backend/ConfigService";
+import { GetBrokerApiVersions, GetKafkaConfig, TestKafkaConfig, UpdateKafkaConfig } from "../wailsjs/go/backend/ConfigService";
 import { backend } from "../wailsjs/go/models";
 
 
@@ -113,6 +117,7 @@ let snacktext = '';
 let snackcolor = 'deep-purple-darken-4';
 let oldKafkaConfig = {} as backend.KafkaConfig;
 let newKafkaConfig = ref({} as backend.KafkaConfig);
+let info = ref('');
 
 const stringRules = [
     (value: string) => !!value || 'Required.',
@@ -176,21 +181,25 @@ const save = () => {
 }
 
 const test = () => {
-    console.log('newKafkaConfig1: ', newKafkaConfig.value);
+    // console.log('newKafkaConfig1: ', newKafkaConfig.value);
     if (!valid()) return;
-    console.log('newKafkaConfig2: ', newKafkaConfig.value);
+    // console.log('newKafkaConfig2: ', newKafkaConfig.value);
+    info.value = 'Testing connection ...';
 
     TestKafkaConfig(newKafkaConfig.value).then((leader: backend.Broker) => {
         showSnackBar('Test connection success! Leader is ' + leader.host + ':' + leader.port, true);
+        info.value = 'Success, Leader: ' + leader.host + ':' + leader.port;
+
+        GetBrokerApiVersions(newKafkaConfig.value).then((versions: string) => {
+            console.log("BrokerApiVersions: "+versions);
+            info.value += ' ApiVersions: ' + versions;
+        }).catch((err: string) => {
+            console.log("GetBrokerApiVersions failed: "+err);
+        });
     }).catch((err: string) => {
         showSnackBar('Test connection faile: ' + err, false);
+        info.value = err;
     });
-
-    // GetApiVersions(newKafkaConfig.value).then((versions: string) => {
-    //     console.log("ApiVersions: "+versions);
-    // }).catch((err: string) => {
-    //     console.log("GetApiVersions failed: "+err);
-    // });
 }
 
 const showSnackBar = (text: string, success: boolean) => {

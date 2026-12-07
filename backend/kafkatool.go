@@ -266,7 +266,7 @@ func (p *KafkaTool) SetConfig(resourceType, resourceName, configName, configValu
 		return err
 	}
 
-	if resp.Resources == nil || len(resp.Resources) == 0 {
+	if len(resp.Resources) == 0 {
 		return fmt.Errorf("not found")
 	}
 	s := ""
@@ -283,7 +283,31 @@ func (p *KafkaTool) SetConfig(resourceType, resourceName, configName, configValu
 	return nil
 }
 
+/*
+don't use conn.ApiVersions() because it has no ApiName, only ApiKey
+use client.ApiVersions() instead
+*/
+func (p *KafkaTool) ApiVersionNames(brokerAddr string) ([]kafka.ApiVersionsResponseApiKey, error) {
+	client := &kafka.Client{
+		Addr:      kafka.TCP(brokerAddr),
+		Transport: p.sharedTransport,
+	}
+
+	verreq := kafka.ApiVersionsRequest{
+		Addr: kafka.TCP(brokerAddr),
+	}
+	verresp, err := client.ApiVersions(context.Background(), &verreq)
+	if err != nil {
+		return nil, err
+	}
+	// fmt.Printf("verresp: %#v\n", verresp)
+
+	return verresp.ApiKeys, nil
+}
+
+// ###################################################
 // static functions
+// ###################################################
 func TestKafa(kafkaConfig *KafkaConfig) (*Broker, error) {
 	var mechanism sasl.Mechanism = nil
 	mechanism, err := KafkaMechanism(kafkaConfig.SaslMechanism,
@@ -316,66 +340,8 @@ func TestKafa(kafkaConfig *KafkaConfig) (*Broker, error) {
 /*
 	static functions to get ApiVersions, looks like
 
-[
-{"ApiKey":0,"MinVersion":0,"MaxVersion":9},
-{"ApiKey":1,"MinVersion":0,"MaxVersion":13},
-{"ApiKey":2,"MinVersion":0,"MaxVersion":7},
-{"ApiKey":3,"MinVersion":0,"MaxVersion":12},
-{"ApiKey":4,"MinVersion":0,"MaxVersion":7},
-{"ApiKey":5,"MinVersion":0,"MaxVersion":4},
-{"ApiKey":6,"MinVersion":0,"MaxVersion":8},
-{"ApiKey":7,"MinVersion":0,"MaxVersion":3},
-{"ApiKey":8,"MinVersion":0,"MaxVersion":8},
-{"ApiKey":9,"MinVersion":0,"MaxVersion":8},
-{"ApiKey":10,"MinVersion":0,"MaxVersion":4},
-{"ApiKey":11,"MinVersion":0,"MaxVersion":9},
-{"ApiKey":12,"MinVersion":0,"MaxVersion":4},
-{"ApiKey":13,"MinVersion":0,"MaxVersion":5},
-{"ApiKey":14,"MinVersion":0,"MaxVersion":5},
-{"ApiKey":15,"MinVersion":0,"MaxVersion":5},
-{"ApiKey":16,"MinVersion":0,"MaxVersion":4},
-{"ApiKey":17,"MinVersion":0,"MaxVersion":1},
-{"ApiKey":18,"MinVersion":0,"MaxVersion":3},
-{"ApiKey":19,"MinVersion":0,"MaxVersion":7},
-{"ApiKey":20,"MinVersion":0,"MaxVersion":6},
-{"ApiKey":21,"MinVersion":0,"MaxVersion":2},
-{"ApiKey":22,"MinVersion":0,"MaxVersion":4},
-{"ApiKey":23,"MinVersion":0,"MaxVersion":4},
-{"ApiKey":24,"MinVersion":0,"MaxVersion":3},
-{"ApiKey":25,"MinVersion":0,"MaxVersion":3},
-{"ApiKey":26,"MinVersion":0,"MaxVersion":3},
-{"ApiKey":27,"MinVersion":0,"MaxVersion":1},
-{"ApiKey":28,"MinVersion":0,"MaxVersion":3},
-{"ApiKey":29,"MinVersion":0,"MaxVersion":3},
-{"ApiKey":30,"MinVersion":0,"MaxVersion":3},
-{"ApiKey":31,"MinVersion":0,"MaxVersion":3},
-{"ApiKey":32,"MinVersion":0,"MaxVersion":4},
-{"ApiKey":33,"MinVersion":0,"MaxVersion":2},
-{"ApiKey":34,"MinVersion":0,"MaxVersion":2},
-{"ApiKey":35,"MinVersion":0,"MaxVersion":4},
-{"ApiKey":36,"MinVersion":0,"MaxVersion":2},
-{"ApiKey":37,"MinVersion":0,"MaxVersion":3},
-{"ApiKey":38,"MinVersion":0,"MaxVersion":3},
-{"ApiKey":39,"MinVersion":0,"MaxVersion":2},
-{"ApiKey":40,"MinVersion":0,"MaxVersion":2},
-{"ApiKey":41,"MinVersion":0,"MaxVersion":3},
-{"ApiKey":42,"MinVersion":0,"MaxVersion":2},
-{"ApiKey":43,"MinVersion":0,"MaxVersion":2},
-{"ApiKey":44,"MinVersion":0,"MaxVersion":1},
-{"ApiKey":45,"MinVersion":0,"MaxVersion":0},
-{"ApiKey":46,"MinVersion":0,"MaxVersion":0},
-{"ApiKey":47,"MinVersion":0,"MaxVersion":0},
-{"ApiKey":48,"MinVersion":0,"MaxVersion":1},
-{"ApiKey":49,"MinVersion":0,"MaxVersion":1},
-{"ApiKey":50,"MinVersion":0,"MaxVersion":0},
-{"ApiKey":51,"MinVersion":0,"MaxVersion":0},
-{"ApiKey":56,"MinVersion":0,"MaxVersion":2},
-{"ApiKey":57,"MinVersion":0,"MaxVersion":1},
-{"ApiKey":58,"MinVersion":0,"MaxVersion":0},
-{"ApiKey":60,"MinVersion":0,"MaxVersion":0},
-{"ApiKey":61,"MinVersion":0,"MaxVersion":0},
-{"ApiKey":65,"MinVersion":0,"MaxVersion":0},
-{"ApiKey":66,"MinVersion":0,"MaxVersion":0},
+[{"ApiKey":0,"MinVersion":0,"MaxVersion":9},
+...
 {"ApiKey":67,"MinVersion":0,"MaxVersion":0} ]
 */
 func ApiVersions(kafkaConfig *KafkaConfig) (string, error) {

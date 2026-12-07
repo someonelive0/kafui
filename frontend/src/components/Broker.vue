@@ -21,6 +21,7 @@
         >
         <v-tab value="Properties">Properties</v-tab>
         <v-tab value="Config">Config</v-tab>
+        <v-tab value="ApiVersion">API Version</v-tab>
       </v-tabs>
       
       <v-window v-model="selectedTab">
@@ -59,6 +60,12 @@
           </v-container>
         </v-window-item>
 
+        <v-window-item key="ApiVersion" value="ApiVersion">
+          <v-container fluid>
+            <ApiVerseion title="broker" :broker_id="broker_id" />
+          </v-container>
+        </v-window-item>
+
       </v-window>
     </v-card>
 
@@ -71,6 +78,7 @@ import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { globalGetBroker } from "../datas/kafka";
 import { backend } from '../wailsjs/go/models';
+import ApiVerseion from './ApiVersion.vue';
 import Config from './Config.vue';
 
 
