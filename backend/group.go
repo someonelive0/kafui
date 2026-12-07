@@ -176,8 +176,18 @@ func (p *KafkaTool) SetGroupOffset(group, topic string, partition int, new_offse
 
 	consumergroup, err := kafka.NewConsumerGroup(kafka.ConsumerGroupConfig{
 		ID:      group,
+		Dialer:  p.dialer, // if not set this, will return err: EOF
 		Brokers: p.KafkaConfig.Brokers,
 		Topics:  []string{topic},
+		// GroupBalancers []GroupBalancer       // Default: [Range, RoundRobin]
+		// HeartbeatInterval time.Duration	    // Default: 3s
+		// PartitionWatchInterval time.Duration	// Default: 5s
+		// SessionTimeout time.Duration         // Default: 30s
+		// RebalanceTimeout time.Duration       // Default: 30s
+		// JoinGroupBackoff time.Duration       // Default: 5s
+		// RetentionTime time.Duration          // Default: -1
+		// StartOffset int64                    // Default: FirstOffset
+		// Timeout time.Duration                // Default: 5s
 	})
 	if err != nil {
 		return fmt.Errorf("creating consumer group failed: %v", err)
