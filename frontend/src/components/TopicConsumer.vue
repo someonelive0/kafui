@@ -28,7 +28,7 @@
             Committed Offset
           </th>
           <th class="text-left">
-            Meta
+            Last - Committed
           </th>
         </tr>
       </thead>
@@ -42,7 +42,9 @@
           <td>{{ item.first_offset }}</td>
           <td>{{ item.last_offset }}</td>
           <td>{{ item.committed_offset }}</td>
-          <td><pre>{{ item.metadata }}</pre></td>
+          <td><p class="font-weight-black">
+            {{ item.last_offset - item.committed_offset }}
+          </p></td>
         </tr>
       </tbody>
     </v-table>
