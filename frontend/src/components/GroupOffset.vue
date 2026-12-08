@@ -15,7 +15,11 @@
         clearable
       ><v-tooltip activator="parent" location="bottom">Filter by keyword</v-tooltip>
       </v-text-field>&nbsp;
-      <v-btn icon="mdi-refresh" size="small" @click="refresh"></v-btn>&nbsp;
+      <v-tooltip text="Refresh" location="bottom">
+        <template v-slot:activator="{ props }">
+          <v-btn v-bind="props" icon="mdi-refresh" size="small" @click="refresh"></v-btn>&nbsp;
+        </template>
+      </v-tooltip>
     </v-card-title>
 
 
@@ -31,7 +35,11 @@
     >
       <template v-slot:item.actions="{ item }">
         <div class="d-flex ga-2 justify-end">
-          <v-icon color="medium-emphasis" icon="mdi-pencil" size="small" @click="edit(item)"></v-icon>
+          <v-tooltip text="Change Offset" location="bottom">
+            <template v-slot:activator="{ props }">
+              <v-icon v-bind="props" color="indigo-darken-1" icon="mdi-pencil" size="small" @click="edit(item)"></v-icon>
+            </template>
+          </v-tooltip>
         </div>
       </template>
 
@@ -100,11 +108,11 @@ import { GetGroupOffset, SetGroupOffset } from "../wailsjs/go/backend/KafkaTool"
 import { backend } from '../wailsjs/go/models';
 
 
-const { name } = defineProps(['name']) // 可以简写 解构
+const { name } = defineProps(['name']); // 可以简写 解构
 const rules = {
   required: (value: string) => !!value || 'Field is required',
   numeric: (value: string) => (value && !isNaN(Number(formModel.value.committed_offset))) || 'Field must be numeric',
-}
+};
 
 const headers: Array<object> = [
   { title: 'Topic', align: 'start', sortable: true, key: 'topic' },
@@ -118,15 +126,14 @@ const headers: Array<object> = [
 let offsets: Array<backend.GroupOffset> = reactive([]);
 let loading = ref(true);
 let search = ref('');
-const sortBy = [{ key: 'config_name', order: 'asc' }];
 let snackbar = ref(false);
 let snacktext = '';
 let snackcolor = 'deep-purple-darken-4';
 
 // for edit group offset
 const formModel = ref<backend.GroupOffset>(new backend.GroupOffset);
-const dialog = shallowRef(false)
-const isEditing = toRef(() => !!formModel.value.topic)
+const dialog = shallowRef(false);
+const isEditing = toRef(() => !!formModel.value.topic);
 
 
 onMounted(() => {
@@ -153,7 +160,7 @@ const edit = (item: backend.GroupOffset) => {
   // const found = books.value.find(book => book.id === id)
   // console.log("edit item: " + item.topic);
   formModel.value = item;
-  dialog.value = true
+  dialog.value = true;
 }
 
 const save = () => {
@@ -175,7 +182,7 @@ const save = () => {
 
   SetGroupOffset(name, formModel.value.topic, formModel.value.partition, formModel.value.committed_offset).then(() => {
     showSnackBar('set group offset "' + name + '" success!', true);
-    dialog.value = false
+    dialog.value = false;
     refresh();
   }).catch((err: string) => {
     // console.error('Kafkatool.SetGroupOffset ', err);

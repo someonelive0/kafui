@@ -16,8 +16,12 @@
           clearable
         ><v-tooltip activator="parent" location="bottom">Filter by keyword</v-tooltip>
         </v-text-field>&nbsp;
-        <v-btn icon="mdi-refresh" size="small" @click="refresh"></v-btn>&nbsp;
-      </v-card-title>
+        <v-tooltip text="Refresh" location="bottom">
+        <template v-slot:activator="{ props }">
+          <v-btn v-bind="props" icon="mdi-refresh" size="small" @click="refresh"></v-btn>&nbsp;
+        </template>
+      </v-tooltip>
+    </v-card-title>
 
       <v-data-table density="compact"
         :headers="headers"
@@ -61,7 +65,7 @@ let local_groups: Array<GroupItem> = reactive([]);
 
 onMounted(() => {
   for (var i=0,len=globalGroupNames.value.length; i<len; i++) {
-    local_groups[i] = {name: globalGroupNames.value[i]}
+    local_groups[i] = {name: globalGroupNames.value[i]};
   }
 });
 
@@ -69,7 +73,7 @@ const refresh = () => {
   ListGroups().then((items: Array<string>) => {
     globalGroupNames.value = items;
     for (var i=0,len=globalGroupNames.value.length; i<len; i++) {
-      local_groups[i] = {name: globalGroupNames.value[i]}
+      local_groups[i] = {name: globalGroupNames.value[i]};
     }
   }).catch((err: string) => {
     console.error('Kafkatool.ListGroups ', err);

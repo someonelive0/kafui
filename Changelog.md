@@ -1,6 +1,10 @@
 # ChangeLog of Kafui
 
 
+## Version 0.0.11    2027-01-01
+
+add page ApiVersion, change consumer group committed offset agine.
+easy to use more, can connect kafka in page of Connections.
 
 ## Version 0.0.10    2026-12-02
 

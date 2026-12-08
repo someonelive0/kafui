@@ -17,7 +17,11 @@
           Filter by keyword
         </v-tooltip>
       </v-text-field>&nbsp;
-      <v-btn icon="mdi-refresh" size="small" @click="refresh"></v-btn>
+      <v-tooltip text="Refresh" location="bottom">
+        <template v-slot:activator="{ props }">
+          <v-btn v-bind="props" icon="mdi-refresh" size="small" @click="refresh"></v-btn>
+        </template>
+      </v-tooltip>
     </v-card-title>
 
     <v-data-table
@@ -40,8 +44,12 @@
         <td>{{ item.is_default }}</td>
         <td>{{ item.is_sensitive }}</td>
         <td class="d-flex ga-2 justify-end">
-          <v-icon color="medium-emphasis" icon="mdi-pencil" size="small"
-            @click="edit(item)"></v-icon>
+          <v-tooltip text="Edit" location="bottom">
+            <template v-slot:activator="{ props }">
+              <v-icon v-bind="props" color="medium-emphasis" icon="mdi-pencil" size="small"
+                @click="edit(item)"></v-icon>
+            </template>
+          </v-tooltip>
         </td>
       </tr>
     </template>
@@ -104,9 +112,7 @@ import { GetBrokerConfig, GetClusterConfig, GetTopicConfig, SetBrokerConfig, Set
 import { backend } from "../wailsjs/go/models";
 
 
-// 调用defineProps方法并获取父组件传递的数据
-// const props = defineProps(['title'])
-let { title, name } = defineProps(['title', 'name']) // 可以简写 解构
+let { title, name } = defineProps(['title', 'name']); // 可以简写 解构
 const card_title = 'Configs of ' + title + ' "' + name + '"';
 
 const headers: Array<object> = [
@@ -132,8 +138,8 @@ const formModel = ref<{topic: string; config_name: string; config_value: string}
   config_name: '',
   config_value: '',
 });
-const dialog = shallowRef(false)
-const isEditing = toRef(() => !!formModel.value.topic)
+const dialog = shallowRef(false);
+const isEditing = toRef(() => !!formModel.value.topic);
 
 
 onMounted(() => {
@@ -172,7 +178,7 @@ const edit = (item: backend.ConfigEntry) => {
   formModel.value.config_name = item.config_name;
   formModel.value.config_value = item.config_value
   formModel.value.topic = name.toString();
-  dialog.value = true
+  dialog.value = true;
 }
 
 const handleEnterKey = () => {
@@ -201,7 +207,7 @@ const save = () => {
 
   setConf(formModel.value.topic, formModel.value.config_name, formModel.value.config_value ).then(() => {
     showSnackBar('set config ' + name + ' success!', true);
-    dialog.value = false
+    dialog.value = false;
     refresh();
   }).catch((err: string) => {
     showSnackBar('set config ' + name + ' failed: ' + err, false);

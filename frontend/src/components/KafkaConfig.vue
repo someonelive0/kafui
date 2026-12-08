@@ -57,7 +57,7 @@
             <v-col cols="4" md="4" sm="4">
                 <v-text-field density="compact"
                   bg-color="blue-grey-lighten-5" prepend-inner-icon="mdi-clock-time-five"
-                  label="Timeout" v-model="newKafkaConfig.timeout"></v-text-field>
+                  label="Timeout seconds" v-model="newKafkaConfig.timeout"></v-text-field>
             </v-col>
         </v-row>
 
@@ -104,7 +104,7 @@ const props = defineProps({
     type: String,
     required: true
   },
-  handleClick: {
+  closeClick: {
     type: Function,
     required: true
   }
@@ -142,7 +142,7 @@ const reset = () => {
 
 const close = () => {
     // callback parent function
-    props.handleClick(true);
+    props.closeClick(true);
 }
 
 const valid = () => {

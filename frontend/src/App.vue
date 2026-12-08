@@ -14,6 +14,7 @@
           <template v-slot:prepend>
             <v-avatar :color="iconColor">
               <v-icon color="white">mdi-connection</v-icon>
+              <v-tooltip activator="parent" location="bottom">Connect</v-tooltip>
             </v-avatar>
           </template>
         </v-list-item>
@@ -24,7 +25,7 @@
       <v-toolbar flat density="compact" height="50"
         rounded="shaped" border
         color="grey-lighten-1" class="pl-4 ma-0">
-        <v-tooltip text="Refresh config" location="bottom">
+        <v-tooltip text="Refresh Connections" location="bottom">
           <template v-slot:activator="{ props }">
             <v-btn v-bind="props" density="compact" size="small" icon="mdi-apache-kafka"
               @click="refresh()"></v-btn>
@@ -115,7 +116,7 @@
       <template v-slot:append>
         <div class="pa-2">
           <v-btn density="compact" size="small" block>
-            Copyright @ 2024
+            Copyright @ 2027
           </v-btn>
         </div>
       </template>
@@ -129,7 +130,11 @@
       <v-app-bar-title>Kafui</v-app-bar-title>
 
       <template v-slot:append>
-        <v-btn icon="mdi-cog" @click="gotoRoute('Connections')"></v-btn>
+        <v-tooltip text="Set Connecttions" location="bottom">
+          <template v-slot:activator="{ props }">
+            <v-btn v-bind="props" icon="mdi-cog" @click="gotoRoute('Connections')"></v-btn>
+          </template>
+        </v-tooltip>
         <!-- <v-btn icon="mdi-magnify"></v-btn> -->
         <v-menu>
             <template v-slot:activator="{ props }">
@@ -164,8 +169,8 @@
 
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { onMounted, provide, ref } from 'vue';
+import { useRouter } from 'vue-router';
 import About from './components/About.vue';
 import { globalKafkaConfigNames, globalSetKafkaConfigs } from "./datas/global";
 import { globalBrokers, globalGroupNames, globalMetadata, globalResetKafkaDatas, globalSetBrokers, globalTopicNames } from "./datas/kafka";
@@ -178,7 +183,7 @@ let currentKafkaName = ref('');
 let kafkaConnected = 0;
 let iconColor = "grey";
 const router = useRouter(); 
-const route = useRoute(); 
+// const route = useRoute();
 const drawer = ref(true);
 const rail = ref(false);
 var about_dialog = ref(false);
@@ -187,6 +192,18 @@ var connection_addr = ref('none');
 let snackbar = ref(false);
 let snacktext = '';
 let snackcolor = 'deep-purple-darken-4';
+
+
+// 接收子组件回调, 如果是cbname="connect", 表示开启一个连接
+const app_callback = (cbname: string, param: Object) => {
+  // console.log('App.vue callback：', cbname, param);
+  if (cbname == 'connect') {
+    let kafkaConfig: backend.KafkaConfig = param as backend.KafkaConfig;
+    currentKafkaName.value = kafkaConfig.name;
+    connect();
+  }
+}
+provide('app_callback', app_callback);
 
 onMounted(() => {
   refresh();

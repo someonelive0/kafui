@@ -64,6 +64,7 @@
     </v-snackbar>
 </template>
 
+
 <script setup lang="ts">
 import { defineEmits, defineProps, ref } from "vue";
 import { TestKafka } from "../wailsjs/go/main/App";
@@ -78,7 +79,7 @@ const rules = [
 const { myconfig } = defineProps(['myconfig']); // 可以简写 解构
 console.log('setting... ', myconfig);
 // 调用defineEmits方法 并接受父组件给绑定的事件
-const emit = defineEmits(['settingCancel', 'settingSave'])
+const emit = defineEmits(['settingCancel', 'settingSave']);
 
 let name = ref('');
 let brokers = ref('');
@@ -98,12 +99,12 @@ user.value = myconfig.kafka.user;
 password.value = myconfig.kafka.password; // password in undefined.
 
 const cancel = () => {
-    emit("settingCancel")
+    emit("settingCancel");
 }
 
 const valid = () => {
-    name.value = name.value.trim()
-    brokers.value = brokers.value.trim()
+    name.value = name.value.trim();
+    brokers.value = brokers.value.trim();
     if (name.value.length == 0) {
         snacktext = 'name con not be empty';
         snackbar.value = true;
@@ -114,7 +115,7 @@ const valid = () => {
         snackbar.value = true;
         return false;
     }
-    return true
+    return true;
 }
 
 const save = () => {
@@ -131,7 +132,7 @@ const save = () => {
         },
         zookeeper: myconfig.zookeeper,
     }
-    emit("settingSave", tmpconfig)
+    emit("settingSave", tmpconfig);
 }
 
 const test = () => {
@@ -145,7 +146,7 @@ const test = () => {
         user: user.value,
         password: password.value,
         timeout: 10
-    }
+    };
 
     TestKafka(kafka).then((leader: backend.Broker) => { // window.go.main.App.TestKafka
     snacktext = 'Test connection success! Leader is ' + leader.host + ':' + leader.port;

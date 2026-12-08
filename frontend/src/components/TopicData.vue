@@ -174,7 +174,7 @@ import { ExportMsgs } from "../wailsjs/go/main/App";
 import { backend } from "../wailsjs/go/models";
 
 
-const { name } = defineProps(['name']) // 可以简写 解构
+const { name } = defineProps(['name']); // 可以简写 解构
 let msgs: Array<backend.Message> = reactive([]);
 let loading = ref(true);
 let search = ref('');

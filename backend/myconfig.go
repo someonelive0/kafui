@@ -69,6 +69,11 @@ func LoadConfig(filename string) (*MyConfig, error) {
 	// if password begin with "BASE64$...", then decode weith base64
 	for i := range myconfig.KafkaConfigs {
 		tmp := myconfig.KafkaConfigs[i].Password
+		// Only "BASE64$", means password is empty
+		if len(tmp) == len(PASSWORD_PREFIX) && tmp == PASSWORD_PREFIX {
+			myconfig.KafkaConfigs[i].Password = ""
+		}
+
 		if len(tmp) > len(PASSWORD_PREFIX) &&
 			strings.Index(tmp, PASSWORD_PREFIX) == 0 {
 			b, err := base64.StdEncoding.DecodeString(tmp[len(PASSWORD_PREFIX):])

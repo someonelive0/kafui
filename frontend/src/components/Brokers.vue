@@ -72,7 +72,7 @@ import { backend } from '../wailsjs/go/models';
 import Config from './Config.vue';
 
 
-console.log('window.history.state.broker ', globalBrokers);
+// console.log('window.history.state.broker ', globalBrokers);
 let selectedTab = ref("Menmbers"); // 默认选中 Menmbers 页
 const router = useRouter(); 
 

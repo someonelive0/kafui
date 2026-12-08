@@ -6,7 +6,11 @@
       <v-spacer></v-spacer>
         Message number: {{ number }}
       <v-spacer></v-spacer>
-      <v-btn icon="mdi-refresh" size="small" @click="refresh"></v-btn>&nbsp;&nbsp;
+      <v-tooltip text="Refresh" location="bottom">
+        <template v-slot:activator="{ props }">
+          <v-btn v-bind="props" icon="mdi-refresh" size="small" @click="refresh"></v-btn>&nbsp;&nbsp;
+        </template>
+      </v-tooltip>
       <v-dialog v-model="dialog" max-width="500" >
         <template v-slot:activator="{ props: activatorProps }">
           <v-btn color="red-darken-4" variant="outlined" v-bind="activatorProps">Delete This Topic</v-btn>
@@ -102,7 +106,7 @@ const refresh = () => {
     // console.log('Kafkatool.GetTopicPartition ', items);
     partitions.value = items;
     number.value = 0;
-    var total = 0
+    var total = 0;
     for(var i = 0, l = items.length; i < l; i++) {
       total = total + items[i].number;
     }
@@ -119,7 +123,7 @@ const printReplicas = (replicas: Array<backend.Broker>): string => {
   var s = '';
   for (var i=0,l=replicas.length; i<l; i++) {
     if (i > 0) {
-      s += '\n'
+      s += '\n';
     }
     s += 'ID ' + replicas[i].id + ', ' + replicas[i].host + ':' + replicas[i].port;
   }

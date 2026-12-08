@@ -41,7 +41,8 @@
       </v-row>
       
     </v-container>
-  </template>
+</template>
+
 
 <script setup lang="ts">
 import { ref, shallowRef } from "vue";

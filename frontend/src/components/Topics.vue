@@ -16,7 +16,11 @@
           clearable
         ><v-tooltip activator="parent" location="bottom">Filter by keyword</v-tooltip>
         </v-text-field>&nbsp;
-        <v-btn icon="mdi-refresh" size="small" @click="refresh"></v-btn>&nbsp;
+        <v-tooltip text="Refresh" location="bottom">
+          <template v-slot:activator="{ props }">
+            <v-btn v-bind="props" icon="mdi-refresh" size="small" @click="refresh"></v-btn>&nbsp;
+          </template>
+        </v-tooltip>
         <v-tooltip text="Create new topic" location="bottom">
           <template v-slot:activator="{ props }">
             <v-btn v-bind="props" icon="mdi-plus" size="small" @click="newDialog = true"></v-btn>
@@ -117,7 +121,7 @@ let local_topics: Array<TopicItem> = reactive([]);
 
 onMounted(() => {
   for (var i=0,len=globalTopicNames.value.length; i<len; i++) {
-    local_topics[i] = {name: globalTopicNames.value[i]}
+    local_topics[i] = {name: globalTopicNames.value[i]};
   }
 });
 
@@ -126,7 +130,7 @@ const refresh = () => {
     globalTopicNames.value = items;
     local_topics = [];
     for (var i=0,len=globalTopicNames.value.length; i<len; i++) {
-      local_topics[i] = {name: globalTopicNames.value[i]}
+      local_topics[i] = {name: globalTopicNames.value[i]};
     }
   }).catch((err: string) => {
     showSnackBar('KafkaTool.ListTopics failed: '+err, false);

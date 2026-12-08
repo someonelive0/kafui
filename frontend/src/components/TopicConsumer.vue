@@ -6,7 +6,11 @@
       <v-spacer></v-spacer>
         Number: {{ number }}
       <v-spacer></v-spacer>
-      <v-btn icon="mdi-refresh" size="small" @click="refresh"></v-btn>&nbsp;&nbsp;
+      <v-tooltip text="Refresh" location="bottom">
+        <template v-slot:activator="{ props }">
+          <v-btn v-bind="props" icon="mdi-refresh" size="small" @click="refresh"></v-btn>&nbsp;&nbsp;
+        </template>
+      </v-tooltip>
     </v-card-title>
 
     <v-table fixed-header density="compact" hover>
@@ -65,7 +69,7 @@ import { GetTopicGroups } from "../wailsjs/go/backend/KafkaTool";
 import { backend } from "../wailsjs/go/models";
 
 
-const { name } = defineProps(['name']) // 可以简写 解构
+const { name } = defineProps(['name']); // 可以简写 解构
 let number = ref(0);
 let group_offsets = ref<backend.GroupOffset[]>([]);
 let snackbar = ref(false);

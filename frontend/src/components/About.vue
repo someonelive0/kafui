@@ -12,7 +12,7 @@
         KAFUI
       </template>
       <template v-slot:subtitle>
-        Version: 0.0.10 &nbsp; 2026-12-02
+        Version: 0.0.11 &nbsp; 2027-01-01
       </template>
       <template v-slot:append>
         <v-btn density="compact" color="blue-darken-3"

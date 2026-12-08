@@ -17,7 +17,11 @@
           Filter by keyword
         </v-tooltip>
       </v-text-field>&nbsp;
-      <v-btn icon="mdi-refresh" size="small" @click="refresh"></v-btn>
+      <v-tooltip text="Refresh" location="bottom">
+        <template v-slot:activator="{ props }">
+          <v-btn v-bind="props" icon="mdi-refresh" size="small" @click="refresh"></v-btn>
+        </template>
+      </v-tooltip>
     </v-card-title>
 
     <v-data-table
@@ -61,9 +65,7 @@ import { ApiVersionNames } from "../wailsjs/go/backend/KafkaTool";
 import { backend, kafka } from "../wailsjs/go/models";
 
 
-// 调用defineProps方法并获取父组件传递的数据
-// const props = defineProps(['title'])
-let { title, broker_id } = defineProps(['title', 'broker_id']) // 可以简写 解构
+let { title, broker_id } = defineProps(['title', 'broker_id']); // 可以简写 解构
 let card_title = 'ApiVersions of ' + title + ' "' + broker_id + '"';
 let broker = {} as backend.Broker;
 

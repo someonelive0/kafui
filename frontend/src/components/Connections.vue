@@ -42,8 +42,21 @@
 
         <template v-slot:item.actions="{ item }">
           <div class="d-flex ga-2 justify-end">
-            <v-icon color="medium-emphasis" icon="mdi-pencil" size="small" @click="rowEdit(item)"></v-icon>
-            <v-icon color="medium-emphasis" icon="mdi-delete" size="small" @click="rowDelete(item)"></v-icon>
+            <v-tooltip text="Connect" location="bottom">
+              <template v-slot:activator="{ props }">
+                <v-icon v-bind="props" color="light-green-darken-3" icon="mdi-connection" size="small" @click="rowConnect(item)"></v-icon>
+              </template>
+            </v-tooltip>
+            <v-tooltip text="Edit" location="bottom">
+              <template v-slot:activator="{ props }">
+                <v-icon v-bind="props" color="indigo-darken-2" icon="mdi-pencil" size="small" @click="rowEdit(item)"></v-icon>
+              </template>
+            </v-tooltip>
+            <v-tooltip text="Delete" location="bottom">
+              <template v-slot:activator="{ props }">
+                <v-icon v-bind="props" color="red-darken-4" icon="mdi-delete" size="small" @click="rowDelete(item)"></v-icon>
+              </template>
+            </v-tooltip>
           </div>
         </template>
 
@@ -112,20 +125,23 @@
   </v-container>
 
   <v-dialog v-model="configDialog" width="600">
-    <KafkaConfig :kafka-name="selectedKafkaName" :handleClick="configDialogCloseClick" />
+    <KafkaConfig :kafka-name="selectedKafkaName" :closeClick="configDialogCloseClick" />
   </v-dialog>
 
 </template>
 
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { inject, ref } from "vue";
 import { useRouter } from 'vue-router';
 import { globalAddKafkaConfig, globalDeleteKafkaConfig, globalKafkaConfigs } from "../datas/global";
 import { AddKafkaConfig, DeleteKafkaConfig } from "../wailsjs/go/backend/ConfigService";
 import { backend } from "../wailsjs/go/models";
 import KafkaConfig from './KafkaConfig.vue';
 
+
+// 调用App.vue的回调函数，用于连接到一个Kafka
+const app_callback = inject('app_callback', Function, true);
 
 const headers: Array<object> = [
   { title: 'Config Name', align: 'start', sortable: true, key: 'name' },
@@ -159,6 +175,10 @@ const addClick = () => {
   tplNames.value = globalKafkaConfigs.value.map((item: backend.KafkaConfig) => item.name);
   tplNames.value.unshift('empty config');
   newDialog.value = true;
+}
+
+const rowConnect = (row : backend.KafkaConfig) => {
+  app_callback("connect", row);
 }
 
 const rowEdit = (row : backend.KafkaConfig) => {
@@ -198,7 +218,7 @@ const valid = () => {
   //   return false;
   // }
 
-  return true
+  return true;
 }
 
 const createConn = () => {

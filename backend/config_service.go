@@ -3,6 +3,7 @@ package backend
 import (
 	"context"
 	"fmt"
+	"net"
 	"time"
 
 	"github.com/segmentio/kafka-go"
@@ -58,6 +59,12 @@ func (p *ConfigService) AddKafkaConfig(name, templateName string) (*KafkaConfig,
 
 	// new a KafkaConfig and return it
 	newKafkaConfig.Name = name
+	// if name is a IP, set it as broker
+	if ipaddr := net.ParseIP(name); ipaddr != nil {
+		newKafkaConfig.Brokers = []string{name + ":9092"}
+	}
+
+	// append new kafkaConfig to config file
 	p.Myconfig.KafkaConfigs = append(p.Myconfig.KafkaConfigs, *newKafkaConfig)
 	SaveConfig(p.Myconfig, p.Filename)
 
