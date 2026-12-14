@@ -1,5 +1,5 @@
 <template>
-    <v-card prepend-icon="mdi-cog" title="Kafka Config" >
+    <v-card prepend-icon="mdi-cog" title="Kafka Connection Config" >
       <v-card-text>
         <v-row dense class="d-flex align-center">
             <v-col cols="4" md="4" sm="4">* Connection Name:</v-col>

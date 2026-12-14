@@ -166,8 +166,6 @@ license = "Copyright @ 2024"
 	password = ""
 	# timeout for connect and read timeout in seconds, default 10 seconds
 	timeout = 10
-	
-[zookeeper]
-	hosts = [ "127.0.0.1:2181" ]
+
 `
 )

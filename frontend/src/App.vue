@@ -115,7 +115,7 @@
 
       <template v-slot:append>
         <div class="pa-2">
-          <v-btn density="compact" size="small" block>
+          <v-btn density="compact" size="small" block @click="about()">
             Copyright @ 2027
           </v-btn>
         </div>

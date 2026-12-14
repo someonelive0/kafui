@@ -70,7 +70,7 @@ Open 'Setting' icon on toolbar top set kafka brokers config items. Then test con
 Flow is from kafui.toml.tpl, show how kafka config items in toml format file.
 
 ```
-[kafka]
+[[kafka]]
     name = "localhost"
     brokers = [ "127.0.0.1:9092" ]
     # sasl mechanism should be empty or "PLAIN", "SCRAM-SHA-256", "SCRAM-SHA-512"

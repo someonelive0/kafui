@@ -5,14 +5,19 @@
 
 add page ApiVersion, change consumer group committed offset agine.
 easy to use more, can connect kafka in page of Connections.
+wails-v2 upgrade to v2.17.2
+golang version to go1.27.5, need run 'go install github.com/wailsapp/wails/v2/cmd/wails@latest' again
+
 
 ## Version 0.0.10    2026-12-02
 
 add page of topic consumer. upgrade kafka-go to 0.4.51
 
+
 ## Version 0.0.9    2026-03-06
 
 kafka sasl_mechanism support PLAIN, SCRAM-SHA-256, SCRAM-SHA-512
+
 
 ## Version 0.0.8    2025-11-20
 
