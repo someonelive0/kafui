@@ -145,7 +145,7 @@ const close = () => {
     props.closeClick(true);
 }
 
-const valid = () => {
+const valid = () : boolean => {
     if (newKafkaConfig.value.brokers.length == 0) {
         showSnackBar('brokers con not be empty', false);
         return false;
@@ -162,9 +162,13 @@ const valid = () => {
         tmp = tmp.trim();
         if (tmp.length == 0 || isNaN(Number(tmp)) ) {
             showSnackBar('Error: timeout must be numeric!', false);
-            return;
+            return false;
         }
         newKafkaConfig.value.timeout = parseInt(tmp);
+    }
+    if (newKafkaConfig.value.timeout <= 0) {
+        showSnackBar('Error: timeout must be greater than 0!', false);
+        return false;
     }
     return true
 }

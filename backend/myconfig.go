@@ -115,6 +115,10 @@ func SaveConfig(myconfig *MyConfig, filename string) error {
 			continue
 		}
 		tmpconfig.KafkaConfigs[i].Password = PASSWORD_PREFIX + base64.StdEncoding.EncodeToString([]byte(tmp))
+
+		if tmpconfig.KafkaConfigs[i].Timeout <= 0 {
+			tmpconfig.KafkaConfigs[i].Timeout = DEFAULT_TIMEOUT
+		}
 	}
 
 	buf := new(bytes.Buffer)
