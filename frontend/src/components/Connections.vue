@@ -145,7 +145,11 @@ const app_callback = inject('app_callback', Function, true);
 
 const headers: Array<object> = [
   { title: 'Config Name', align: 'start', sortable: true, key: 'name' },
-  { title: 'Brokers', align: 'start', sortable: true, key: 'brokers' },
+  { title: 'Brokers', align: 'start', sortable: true, key: 'brokers',
+    value: (item: backend.KafkaConfig) => {
+      return item.brokers.join(',');
+    }
+  },
   { title: 'SASL Mechanism', align: 'start', sortable: true, key: 'sasl_mechanism' },
   { title: 'User', align: 'start', sortable: true, key: 'user' },
   // { title: 'Timeout', align: 'start', sortable: true, key: 'timeout' },
