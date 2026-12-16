@@ -32,7 +32,7 @@
         hover
       >
         <template v-slot:item.name="{ item }">
-          <v-chip :text="item.name" border="thin opacity-25" prepend-icon="mdi-database" label
+          <v-chip :text="item.name" border="thin opacity-25" prepend-icon="mdi-apache-kafka" label
             @click="rowEdit(item)">
             <template v-slot:prepend>
               <v-icon color="medium-emphasis"></v-icon>
